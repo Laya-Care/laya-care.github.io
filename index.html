@@ -254,6 +254,15 @@ html.motion .mx .card.in .mx-kid circle.f{animation:kid 6s linear infinite} @key
 html.motion .inst.in .inst-w span{animation:instp 2.4s ease-in-out infinite} @keyframes instp{0%,60%,100%{box-shadow:0 0 0 0 rgba(242,138,30,0)}30%{box-shadow:0 0 0 7px rgba(242,138,30,.3);border-color:#F28A1E}}
 .mo{position:fixed;left:16px;bottom:16px;z-index:40;max-width:min(430px,calc(100vw - 32px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(120,80,20,.18);font-size:14px;color:var(--ink-2)}
 .mo[hidden]{display:none} .mo button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:6px 14px;background:linear-gradient(135deg,#FFB84D,#F28A1E);color:#33210D;cursor:pointer}
+.mt-logo{width:44px;height:44px;vertical-align:-9px;margin-right:12px;border-radius:11px;box-shadow:0 6px 16px rgba(242,138,30,.25)}
+.mtp{max-width:400px;margin:0 auto;border-radius:26px;padding:16px 12px 12px;background:linear-gradient(135deg,rgba(196,180,255,.9),rgba(140,190,255,.9));box-shadow:0 20px 50px rgba(90,60,140,.22),0 0 0 1px rgba(255,255,255,.5) inset;text-align:left}
+.mt-keys{display:flex;gap:6px;justify-content:center;margin-bottom:12px} .mt-keys kbd{min-width:34px}
+.mtp ul{list-style:none;margin:0;padding:8px;display:grid;gap:2px;background:rgba(255,255,255,.72);border-radius:18px}
+.mtp li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:11px;font-size:15.500px;color:#1C1C1E;transition:background .25s ease}
+.mtp li i{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center} .mtp li i svg{width:16px;height:16px}
+.mtp li b{font-weight:600} .mtp li span{color:#606065;font-size:14px}
+.mtp li.sel{background:rgba(106,92,240,.2);box-shadow:inset 0 0 0 1px rgba(106,92,240,.3)}
+html.motion .mtp.go .mt-keys kbd:last-child{animation:key 1.3s infinite}
 .talk{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
 .list li{display:flex;gap:12px;color:var(--ink-2)}
@@ -472,6 +481,7 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
       <a href="#music">Music</a>
       <a href="#calendar">Calendar</a>
       <a href="#more">More</a>
+      <a href="#minitab">MiniTab</a>
       <a href="#privacy">Privacy</a>
     </nav>
   </div>
@@ -485,7 +495,7 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
     <h1>The AI that <em>looks after you.</em></h1>
     <p class="lede">Long days at your desk. One calm rhythm. Laya talks with you, guides your breaks, picks your music, and tells you how your day went.</p>
     <div class="cta">
-      <a class="btn soon" href="https://github.com/Laya-Care/downloads/raw/main/Laya-1.0.dmg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+      <a class="btn soon" href="Laya-1.0.dmg" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
       <a class="btn ghost" href="#rhythm">See the rhythm</a>
     </div>
     <p class="small" style="margin-top:14px">Version 1.0 · macOS 14 or later, Apple Silicon · about 5 MB. Nothing on this page collects anything about you.</p>
@@ -956,12 +966,39 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
     </div>
   </div>
 </section>
+<section id="minitab" class="alt">
+  <div class="wrap">
+    <div class="duo">
+      <div class="reveal">
+        <p class="kicker">Also from Laya Care</p>
+        <h2><svg class="mt-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset=".6" stop-color="#F28A1E"/><stop offset="1" stop-color="#E0507F"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#FFEED6"/><rect x="25" y="17" width="27" height="20" rx="5" fill="#FCD3A0"/><rect x="18" y="23" width="28" height="20" rx="5" fill="#F8B26A" stroke="#FFF6E8" stroke-width="1.500"/><rect x="11" y="29" width="29" height="21" rx="5" fill="url(#mtg)" stroke="#FFF6E8" stroke-width="1.500"/></svg>MiniTab. Command+Tab, for this desktop only.</h2>
+        <p class="lede" style="margin-top:16px">A small window switcher for your Mac. It shows only the windows on the desktop you are on, and it never jumps to another desktop.</p>
+        <ol class="nums">
+          <li><b>Command+Tab.</b> The windows of this desktop, one row each. Type to search.</li>
+          <li><b>Option+Tab.</b> Your desktops, with the apps on each. You can give every desktop a name.</li>
+          <li><b>Control+Option+Arrow.</b> Snap a window to a half or a quarter of the screen.</li>
+          <li><b>Better with Laya.</b> During a Laya focus session, the list shows only the apps of that focus.</li>
+        </ol>
+        <div class="cta" style="justify-content:flex-start"><a class="btn soon" href="MiniTab-1.0.dmg" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download MiniTab</a></div>
+        <p class="small" style="margin-top:14px">Version 1.0 · macOS 14 or later, Apple Silicon · about 2 MB. The first open is the same as for Laya: press Open Anyway once. MiniTab needs the Accessibility permission, and it has no network code.</p>
+      </div>
+      <figure class="shot reveal">
+        <div class="mtp" id="mtp" role="img" aria-label="A drawing of the MiniTab list: Editor, Browser, Music, Calendar and Files, with one row selected">
+          <div class="mt-keys"><kbd>⌘</kbd><kbd>Tab</kbd></div>
+          <ul><li><i style="background:#2F7BF6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg></i><b>Editor</b><span>notes.txt</span></li><li class="sel"><i style="background:#F08A24"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></i><b>Browser</b><span>Start page</span></li><li><i style="background:#E8436A"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l9-2v11"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="15" r="2"/></svg></i><b>Music</b><span></span></li><li><i style="background:#E5484D"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i><b>Calendar</b><span>Week</span></li><li><i style="background:#6A5CF0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg></i><b>Files</b><span>Documents</span></li></ul>
+        </div>
+        <figcaption>The MiniTab list. A drawing, with sample windows.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="end">
   <div class="wrap reveal">
     <div class="orb" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
     <h2>Laya.</h2>
     <p class="lede">Version 1.0 is here.</p>
-    <div class="cta"><a class="btn soon" href="https://github.com/Laya-Care/downloads/raw/main/Laya-1.0.dmg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Mac</a><a class="btn ghost" href="#install">How to install</a></div>
+    <div class="cta"><a class="btn soon" href="Laya-1.0.dmg" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Mac</a><a class="btn ghost" href="#install">How to install</a></div>
     <p class="small" style="margin-top:14px">macOS 14 or later, Apple Silicon.</p>
   </div>
 </section>
@@ -1195,6 +1232,14 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
     setTimeout(read,300+parts.length*130+500);
   }
 
+  // MiniTab: the selection moves down the list, like pressing Tab.
+  var mtp=document.getElementById("mtp"), mtpDone=false;
+  function mtpPlay(el){
+    if(calm||mtpDone||!mtp||!el.contains(mtp)) return; mtpDone=true; mtp.classList.add("go");
+    var li=[].slice.call(mtp.querySelectorAll("li")), k=1;
+    setInterval(function(){ if(document.hidden) return; li[k].classList.remove("sel"); k=(k+1)%li.length; li[k].classList.add("sel"); },1300);
+  }
+
   var cp=document.getElementById("cp"), cpDone=false;
   function cpPlay(el){
     if(calm||cpDone||!cp||!el.contains(cp)) return; cpDone=true;
@@ -1234,7 +1279,7 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
   var els=[].slice.call(document.querySelectorAll(".reveal"));
   if(calm||!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); }
   else{
-    var io=new IntersectionObserver(function(list){list.forEach(function(x){ if(x.isIntersecting){x.target.classList.add("in");count(x.target);fpPlay(x.target);mpPlay(x.target);bpPlay(x.target);cpPlay(x.target);vsPlay(x.target);rpPlay(x.target);io.unobserve(x.target);} });},{rootMargin:"0px 0px -8% 0px"});
+    var io=new IntersectionObserver(function(list){list.forEach(function(x){ if(x.isIntersecting){x.target.classList.add("in");count(x.target);fpPlay(x.target);mpPlay(x.target);bpPlay(x.target);cpPlay(x.target);vsPlay(x.target);rpPlay(x.target);mtpPlay(x.target);io.unobserve(x.target);} });},{rootMargin:"0px 0px -8% 0px"});
     els.forEach(function(e){io.observe(e);});
   }
 })();
