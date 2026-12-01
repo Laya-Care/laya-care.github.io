@@ -8,7 +8,8 @@
 <meta name="description" content="Laya is a small Mac widget that uses AI to look after you while you work. It keeps one calm rhythm through your work: rest your eyes, stand up, take a real break. It speaks, it listens, and it stays quiet in calls.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFCF7'/%3E%3Cstop offset='1' stop-color='%23FFEED6'/%3E%3C/linearGradient%3E%3CradialGradient id='o' cx='.3' cy='.26' r='.85'%3E%3Cstop offset='0' stop-color='%23FFF1C9'/%3E%3Cstop offset='.42' stop-color='%23FFB84D'/%3E%3Cstop offset='.66' stop-color='%23F28A1E'/%3E%3Cstop offset='1' stop-color='%23E0507F'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23t)'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23F28A1E' stroke-opacity='.22' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F28A1E' stroke-opacity='.42' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='32' r='14' fill='url(%23o)'/%3E%3C/svg%3E">
 <script>/* Motion is on unless the visitor asked for less motion. "?motion=1" is only for testing. */
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=1/.test(location.search))document.documentElement.classList.add("motion");</script>
+var layaAsk=false;try{layaAsk=localStorage.getItem("layaMotion")==="1";}catch(e){}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=1/.test(location.search)||layaAsk)document.documentElement.classList.add("motion");</script>
 <style>
 /* Every colour of the site lives here. The logo is the orb, the same as scripts/make-icon.swift:
    cream tile, the hero ball, two soft orange rings. Its colours are repeated in the top-bar logo and the favicon. */
@@ -251,6 +252,8 @@ html.motion .mx .card.in .mx-kid circle.f{animation:kid 6s linear infinite} @key
 .inst{display:grid;place-items:center} .inst-w{width:min(340px,100%);background:#F1F0EE;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(90,60,20,.16),0 0 0 1px rgba(51,33,13,.06);font-size:15px;color:#2A2A2C}
 .inst-t{font-weight:700;margin-bottom:8px} .inst-w p{margin:0 0 14px;color:#3A3A3C} .inst-w span{display:inline-block;background:#fff;border:1px solid #D5D4D1;border-radius:8px;padding:5px 14px;font-weight:600;font-size:14px}
 html.motion .inst.in .inst-w span{animation:instp 2.4s ease-in-out infinite} @keyframes instp{0%,60%,100%{box-shadow:0 0 0 0 rgba(242,138,30,0)}30%{box-shadow:0 0 0 7px rgba(242,138,30,.3);border-color:#F28A1E}}
+.mo{position:fixed;left:16px;bottom:16px;z-index:40;max-width:min(430px,calc(100vw - 32px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(120,80,20,.18);font-size:14px;color:var(--ink-2)}
+.mo[hidden]{display:none} .mo button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:6px 14px;background:linear-gradient(135deg,#FFB84D,#F28A1E);color:#33210D;cursor:pointer}
 .talk{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
 .list li{display:flex;gap:12px;color:var(--ink-2)}
@@ -963,6 +966,7 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
   </div>
 </section>
 </main>
+<div class="mo" id="mo" hidden><span id="mo-t">Animations are off, because your device asks for less motion.</span><button type="button" id="mo-b">Turn animations on</button></div>
 
 <footer>
   <div class="wrap">
@@ -1233,6 +1237,16 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
     var io=new IntersectionObserver(function(list){list.forEach(function(x){ if(x.isIntersecting){x.target.classList.add("in");count(x.target);fpPlay(x.target);mpPlay(x.target);bpPlay(x.target);cpPlay(x.target);vsPlay(x.target);rpPlay(x.target);io.unobserve(x.target);} });},{rootMargin:"0px 0px -8% 0px"});
     els.forEach(function(e){io.observe(e);});
   }
+})();
+
+// A visitor whose device asks for less motion can still turn the animations on, and off again.
+(function(){
+  var red=matchMedia("(prefers-reduced-motion: reduce)").matches, on=document.documentElement.classList.contains("motion"), box=document.getElementById("mo");
+  if(!red||!box||/[?&]motion=1/.test(location.search)) return;
+  var t=document.getElementById("mo-t"), b=document.getElementById("mo-b");
+  if(on){ t.textContent="Animations are on."; b.textContent="Turn them off"; }
+  box.hidden=false;
+  b.addEventListener("click",function(){ try{ if(on) localStorage.removeItem("layaMotion"); else localStorage.setItem("layaMotion","1"); }catch(e){} location.reload(); });
 })();
 </script>
 </body>
