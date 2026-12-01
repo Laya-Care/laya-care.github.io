@@ -263,6 +263,19 @@ html.motion .inst.in .inst-w span{animation:instp 2.4s ease-in-out infinite} @ke
 .mtp li b{font-weight:600} .mtp li span{color:#606065;font-size:14px}
 .mtp li.sel{background:rgba(106,92,240,.2);box-shadow:inset 0 0 0 1px rgba(106,92,240,.3)}
 html.motion .mtp.go .mt-keys kbd:last-child{animation:key 1.3s infinite}
+.mtx .mx-v{background:linear-gradient(135deg,#E9E3FF,#DCEBFF)}
+.mtx .r{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.75);border-radius:9px;padding:6px 9px;font-size:13.500px} .mtx .r i{flex:none;width:18px;height:18px;border-radius:5px;border:1.500px solid #fff} .mtx .r em{font-style:normal;color:#606065;font-size:12.500px;margin-left:auto}
+.mtx .r u{text-decoration:none;flex:none;width:20px;height:20px;border-radius:5px;background:#8B8B94;color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+.mtx .r.on{background:#fff;box-shadow:0 0 0 1.500px rgba(106,92,240,.55)} .mtx .r.on u{background:#6A5CF0} .mtx .r.dim{opacity:.55}
+.mt-search .q{display:flex;align-items:center;gap:8px;font-size:14px;color:#2A2A2C;padding:0 4px 2px} .mt-search .q svg{width:15px;height:15px;color:#606065} .mt-search .q span{border-right:2px solid #6A5CF0;padding-right:2px}
+.scr{position:relative;width:150px;height:92px;margin:0 auto;border-radius:9px;background:rgba(255,255,255,.6);box-shadow:0 0 0 2px rgba(60,60,90,.25)} .scr>i{position:absolute;left:4px;top:4px;width:calc(50% - 6px);height:calc(100% - 8px);border-radius:6px;background:linear-gradient(135deg,#8E7CFF,#6A5CF0)}
+.scr .ls{position:absolute;right:8px;top:12px;width:56px;display:grid;gap:5px} .scr .ls span{height:13px;border-radius:4px;background:rgba(60,60,90,.18)} .scr .ls span.on{background:#F28A1E}
+.mt-link{align-items:center;gap:4px} .mt-link .lk{font-size:13px;color:#1A5FD0;text-decoration:underline} .mt-link>svg{width:16px;height:16px;color:#606065} .mt-link .r{align-self:stretch}
+html.motion .mtx .card.in .mt-snap .scr>i{animation:snap 7s ease-in-out infinite}
+@keyframes snap{0%,14%{left:4px;top:4px;width:calc(50% - 6px);height:calc(100% - 8px)}22%,36%{left:calc(50% + 2px);top:4px;width:calc(50% - 6px);height:calc(100% - 8px)}44%,58%{left:calc(50% + 2px);top:4px;width:calc(50% - 6px);height:calc(50% - 6px)}66%,80%{left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px)}88%,100%{left:4px;top:4px;width:calc(50% - 6px);height:calc(100% - 8px)}}
+html.motion .mtx .card.in .mt-assist .ls span.on{animation:tagp .8s ease-in-out infinite alternate}
+html.motion .mtx .card.in .mt-search .q span{animation:caret 1s steps(1) infinite} @keyframes caret{50%{border-color:transparent}}
+html.motion .mtx .card.in .mt-link>svg{animation:float 1s ease-in-out infinite alternate-reverse}
 .talk{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
 .list li{display:flex;gap:12px;color:var(--ink-2)}
@@ -989,6 +1002,46 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
         </div>
         <figcaption>The MiniTab list. A drawing, with sample windows.</figcaption>
       </figure>
+    </div>
+    <div class="head reveal" style="margin-top:64px">
+      <h3 class="h-mid">It does a lot, quietly.</h3>
+    </div>
+    <div class="grid g3 mx mtx">
+      <article class="card reveal">
+        <div class="mx-v mt-search" aria-hidden="true"><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>cal</span></div><div class="r"><i style="background:#E5484D"></i><b>Calendar</b><em>Week</em></div><div class="r dim"><i style="background:#F08A24"></i><b>Browser</b><em>Calendar tab</em></div></div>
+        <h3>Type to find</h3>
+        <p>Keep the keys held and type a few letters. MiniTab finds the window. It can find a browser tab too, if you switch that on.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mx-v mt-desk" aria-hidden="true"><div class="r"><u>1</u><b>Mail and chat</b></div><div class="r on"><u>2</u><b>Coding</b></div><div class="r"><u>3</u><b>Desktop 3</b></div></div>
+        <h3>Desktops with names</h3>
+        <p>Option+Tab lists your desktops with the apps on each. Name them as you like. A quick Option+Tab takes you back to the one you came from.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mx-v mt-snap" aria-hidden="true"><div class="scr"><i></i></div></div>
+        <h3>Snap windows</h3>
+        <p>Control+Option+Arrow puts a window in a half or a quarter, makes it full, or sends it down. Up brings it back.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mx-v mt-assist" aria-hidden="true"><div class="scr"><i></i><div class="ls"><span></span><span class="on"></span><span></span></div></div></div>
+        <h3>Snap Assist</h3>
+        <p>After a window lands in a half, MiniTab offers your other windows for the empty part. Choose one and the screen is full.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mx-v mt-grp" aria-hidden="true"><div class="r on"><i style="background:#F08A24"></i><i style="background:#2F7BF6;margin-left:-14px"></i><b>Browser + Notes</b></div><div class="r"><i style="background:#E8436A"></i><b>Music</b></div></div>
+        <h3>Groups</h3>
+        <p>Windows you placed side by side become one row in the list. Choose it and both come back in their places.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mx-v mt-link" aria-hidden="true"><span class="lk">a link you click</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><div class="r on"><u>2</u><b>Coding</b><em>Work profile</em></div></div>
+        <h3>Links go to the right browser profile</h3>
+        <p>Make MiniTab your default browser. A link then opens in the browser profile you tied to the desktop you are on.</p>
+      </article>
+    </div>
+    <div class="rules" style="margin-top:28px">
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><p><b>Your look.</b> A list down or across, three sizes, plain glass or ten colours. The same colours as Laya.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><p><b>A quick tap just switches.</b> Press Command+Tab fast and you go to the last window, with no list.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>Private.</b> No network code. Window titles stay in memory, only while the list is open.</p></div>
     </div>
   </div>
 </section>
