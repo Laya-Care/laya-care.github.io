@@ -280,6 +280,15 @@ html.motion .mtx .card.in .mt-link>svg{animation:float 1s ease-in-out infinite a
 .vid figcaption{font-size:14.5px;color:var(--ink-2);margin-top:12px;text-align:center}
 .vid.sm video{border-radius:14px;box-shadow:0 10px 26px rgba(120,80,20,.16),0 0 0 1px rgba(51,33,13,.06)} .vid.sm figcaption{text-align:left;font-size:14px} .vid.sm b{color:var(--ink)}
 .vids{align-items:start} .head p a{color:var(--accent)}
+.vbtn{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(120,80,20,.16),0 0 0 1px rgba(51,33,13,.06);transition:transform .25s ease,box-shadow .25s ease}
+.vbtn img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vbtn .pl{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFB84D,#F28A1E);color:#33210D;box-shadow:0 8px 20px rgba(242,138,30,.45)} .vbtn .pl svg{width:24px;height:24px;margin-left:2px}
+.vbtn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(120,80,20,.22),0 0 0 1px rgba(51,33,13,.06)}
+.vbox{border:0;padding:0;background:transparent;width:min(1200px,94vw);max-width:none;max-height:none;overflow:visible}
+.vbox::backdrop{background:rgba(30,18,6,.82)}
+.vbox video{display:block;width:100%;max-height:82vh;border-radius:16px;background:#000}
+.vbox-bar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px} .vbox-bar button{font:600 14.5px var(--sans);border:0;border-radius:999px;padding:7px 16px;cursor:pointer;background:#fff;color:#33210D}
+#vbox-fs{background:linear-gradient(135deg,#FFB84D,#F28A1E)}
 .talk{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
 .list li{display:flex;gap:12px;color:var(--ink-2)}
@@ -1002,10 +1011,10 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
       <p>Each one takes about two minutes. The <a href="manual/">user manual</a> has every detail, and you can also get it as a <a href="manual/Laya-Manual.pdf">PDF</a>.</p>
     </div>
     <div class="grid g4 vids">
-      <figure class="vid sm reveal"><video controls preload="none" playsinline poster="media/howto-setup.jpg" width="1280" height="720"><source src="media/howto-setup.mp4" type="video/mp4"></video><figcaption><b>Set up Laya.</b> Install, first open, the first settings · 1:45</figcaption></figure>
-      <figure class="vid sm reveal"><video controls preload="none" playsinline poster="media/howto-settings.jpg" width="1280" height="720"><source src="media/howto-settings.mp4" type="video/mp4"></video><figcaption><b>Every setting.</b> Page by page · 2:21</figcaption></figure>
-      <figure class="vid sm reveal"><video controls preload="none" playsinline poster="media/howto-spotify.jpg" width="1280" height="720"><source src="media/howto-spotify.mp4" type="video/mp4"></video><figcaption><b>Full songs in Spotify.</b> Connect it once · 2:00</figcaption></figure>
-      <figure class="vid sm reveal"><video controls preload="none" playsinline poster="media/howto-minitab.jpg" width="1280" height="720"><source src="media/howto-minitab.mp4" type="video/mp4"></video><figcaption><b>Set up MiniTab.</b> Install, the permission, the keys · 1:57</figcaption></figure>
+      <figure class="vid sm reveal"><button type="button" class="vbtn" data-src="media/howto-setup.mp4" data-poster="media/howto-setup.jpg" aria-label="Play the video: Set up Laya"><img src="media/howto-setup.jpg" alt="" width="960" height="540" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Set up Laya.</b> Install, first open, the first settings · 1:45</figcaption></figure>
+      <figure class="vid sm reveal"><button type="button" class="vbtn" data-src="media/howto-settings.mp4" data-poster="media/howto-settings.jpg" aria-label="Play the video: Every setting"><img src="media/howto-settings.jpg" alt="" width="960" height="540" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Every setting.</b> Page by page · 2:21</figcaption></figure>
+      <figure class="vid sm reveal"><button type="button" class="vbtn" data-src="media/howto-spotify.mp4" data-poster="media/howto-spotify.jpg" aria-label="Play the video: Full songs in Spotify"><img src="media/howto-spotify.jpg" alt="" width="960" height="540" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Full songs in Spotify.</b> Connect it once · 2:00</figcaption></figure>
+      <figure class="vid sm reveal"><button type="button" class="vbtn" data-src="media/howto-minitab.mp4" data-poster="media/howto-minitab.jpg" aria-label="Play the video: Set up MiniTab"><img src="media/howto-minitab.jpg" alt="" width="960" height="540" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Set up MiniTab.</b> Install, the permission, the keys · 1:57</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1086,6 +1095,7 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
   </div>
 </section>
 </main>
+<dialog class="vbox" id="vbox" aria-label="Video player"><div class="vbox-bar"><button type="button" id="vbox-fs">Full screen</button><button type="button" id="vbox-x" aria-label="Close the video">Close</button></div><video id="vbox-v" controls playsinline></video></dialog>
 <div class="mo" id="mo" hidden><span id="mo-t">Animations are off, because your device asks for less motion.</span><button type="button" id="mo-b">Turn animations on</button></div>
 
 <footer>
@@ -1375,6 +1385,24 @@ html.motion .shots .shot:first-child.in img{animation:float 5s ease-in-out 1.4s 
   if(on){ t.textContent="Animations are on."; b.textContent="Turn them off"; }
   box.hidden=false;
   b.addEventListener("click",function(){ try{ if(on) localStorage.removeItem("layaMotion"); else localStorage.setItem("layaMotion","1"); }catch(e){} location.reload(); });
+})();
+
+// The small how-to videos open in a big player, with a full screen button.
+(function(){
+  var box=document.getElementById("vbox"), v=document.getElementById("vbox-v"); if(!box||!v) return;
+  function fs(el){ var f=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitEnterFullscreen; if(f){ try{ var r=f.call(el); if(r&&r.catch) r.catch(function(){}); }catch(e){} } }
+  function shut(){ v.pause(); v.removeAttribute("src"); v.load(); if(box.open) box.close(); }
+  [].slice.call(document.querySelectorAll(".vbtn")).forEach(function(b){ b.addEventListener("click",function(){
+    v.poster=b.getAttribute("data-poster"); v.src=b.getAttribute("data-src");
+    if(box.showModal) box.showModal(); else box.setAttribute("open","");
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }); });
+  document.getElementById("vbox-x").addEventListener("click",shut);
+  document.getElementById("vbox-fs").addEventListener("click",function(){fs(v);});
+  v.addEventListener("dblclick",function(){fs(v);});
+  box.addEventListener("click",function(e){ if(e.target===box) shut(); });
+  box.addEventListener("close",function(){ v.pause(); });
+  var main=document.querySelector("#film video"); if(main) main.addEventListener("dblclick",function(){fs(main);});
 })();
 </script>
 </body>
