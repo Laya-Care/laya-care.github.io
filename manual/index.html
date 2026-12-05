@@ -56,8 +56,8 @@ Yesterday</a><a href="#11-settings">11. Settings, page by page</a><a href="#12-p
 calm rhythm through your work, talks with you, and stays quiet in calls.
 It also keeps small notes and reminders, plays your music, keeps the Mac
 awake for long jobs, and can limit games for kids.</p>
-<p>This manual says what Laya does today (1 December 2026). It grows
-with the app.</p>
+<p>This manual says what Laya does today (version 1.2, 5 December 2026).
+It grows with the app.</p>
 <h2 id="contents">Contents</h2>
 <ol type="1">
 <li><a href="#01-first-start">First start and permissions</a></li>
@@ -729,9 +729,10 @@ the guided stretch</h1>
 <li>A card appears, and Laya asks if you are ready.</li>
 <li>Say "okay", or press <strong>Start break</strong>.</li>
 <li>The stretch panel opens beside the widget. Laya guides a 2-minute
-stretch, one move at a time. The app keeps the time.</li>
+stretch, one move at a time. The app keeps the time. The moves change
+from break to break; Laya has 31 of them.</li>
 <li>Laya suggests a small drink, and asks you to walk for 3 minutes,
-away from your chair.</li>
+away from your chair. A bell rings when the time away is over.</li>
 <li>When you come back and touch the Mac, a new session starts. The old
 minutes and the break card go away.</li>
 </ol>
@@ -1229,6 +1230,9 @@ Care, Voice, Focus, Weather, AI, Music, Notes, Calendar, Your day, Kids,
 Keep awake and Widget.</p>
 <p>The <strong>Search</strong> field at the top of the page list finds
 the page that has your word. Press Return to open the first one.</p>
+<p>Settings look like the Mac's own System Settings: a list of pages at
+the side with a search box, a header for each page, and back and forward
+buttons.</p>
 <h2 id="care">Care</h2>
 <ul>
 <li>What Laya looks after: eye breaks, and drinks with your breaks.</li>
@@ -1256,6 +1260,11 @@ for the right grammar in Hindi and Urdu.</li>
 <li><strong>Simple everyday words.</strong></li>
 <li><strong>Voice</strong> and <strong>Volume.</strong></li>
 <li><strong>Play a sample.</strong></li>
+<li><strong>Voice service:</strong> who reads Laya's lines aloud.
+ChatGPT is the first choice, and you can pick its voice model. You can
+also choose ElevenLabs or Cartesia, with your own key. If the chosen
+service does not answer, ChatGPT is tried, then the Mac voice. The live
+talk always runs on ChatGPT.</li>
 </ul>
 <h2 id="focus-1">Focus</h2>
 <ul>
@@ -1335,7 +1344,15 @@ here.</li>
 </ul>
 <h2 id="kids">Kids</h2>
 <ul>
-<li><strong>Limit games and YouTube.</strong> Off by default.</li>
+<li><strong>Limit games, YouTube and social media.</strong> Off by
+default.</li>
+<li><strong>Every account:</strong> <strong>Use Laya on every account of
+this Mac</strong>, and the helper with <strong>Install the
+helper</strong>.</li>
+<li><strong>Each account's minutes:</strong> games minutes and video and
+social minutes for each account, or not limited.</li>
+<li><strong>What Laya learned:</strong> apps and sites the AI on the Mac
+judged, each with <strong>Free</strong>.</li>
 <li><strong>Take a pass</strong> / <strong>End the pass:</strong> for
 the parent.</li>
 <li>Whether Laya can see browser tabs, with <strong>Allow</strong> when
@@ -1363,7 +1380,8 @@ Accessibility permission is missing.</li>
 <h2 id="widget">Widget</h2>
 <ul>
 <li><strong>Appearance</strong> and <strong>Background</strong> (from
-clear to solid).</li>
+clear to solid). <strong>Aurora</strong> is one of the themes, the same
+as in MiniTab.</li>
 <li><strong>Background colour:</strong> the colour of the widget and its
 side panels. Pick any colour, or choose one from
 <strong>Suggestions</strong>: light and dark colours.
@@ -1435,6 +1453,9 @@ yourself go to the voice.</p>
 talk, and with the talk shortcut, so does your voice.</p>
 <h2 id="sent-elsewhere">Sent elsewhere</h2>
 <ul>
+<li><strong>The voice, if you choose another service:</strong> with
+ElevenLabs or Cartesia chosen, the words Laya speaks go to that
+service.</li>
 <li><strong>Weather:</strong> only a rounded position, about 10 km.</li>
 <li><strong>Song covers and previews:</strong> Apple's public song
 search gets the artist and the song name.</li>
@@ -1450,8 +1471,11 @@ Mac</h2>
 and how busy they are. Not what you type and not what the command
 prints.</li>
 <li><strong>Kids' limits (only when on):</strong> which app is in front,
-and the title of the browser tab in front, to find games and YouTube.
-Page titles are kept in the log only for tabs that counted.</li>
+and the address and the title of the browser tab in front, to find
+games, video and social media. Page addresses and window titles are read
+on the Mac only and never leave it. Only the AI on the Mac judges a
+site. Nothing about a child's browsing is sent to Claude, ChatGPT or
+anyone. Page titles are kept in the log only for tabs that counted.</li>
 </ul>
 <h2 id="never">Never</h2>
 <ul>
@@ -1892,15 +1916,16 @@ Mac awake for 1 h 10 min. Stay green was on for 2 h."</p>
 <div class="chapter" id="16-kids"></div>
 
 <h1 id="16-kids-limits">16. Kids' limits</h1>
-<p>For children who use the Mac under your own login. Laya limits games
-and YouTube. It is <strong>off by default</strong>. Only you can change
-it.</p>
+<p>Laya can limit games, video and social media on your Mac. It works
+for children who use your own login, and for children who have their own
+account on the Mac. It is <strong>off by default</strong>. Only the
+parent can change it.</p>
 <h2 id="the-limits">The limits</h2>
 <table>
 <thead>
 <tr>
 <th>What</th>
-<th>Time</th>
+<th>Time for one round</th>
 <th>Then</th>
 </tr>
 </thead>
@@ -1911,14 +1936,23 @@ it.</p>
 <td>Closed for 1 hour</td>
 </tr>
 <tr>
-<td><strong>YouTube</strong>, in any browser</td>
+<td><strong>Video and social media</strong> (one clock)</td>
 <td>15 minutes</td>
 <td>Closed for 15 minutes</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Prime Video</strong> counts on the games clock.</p>
-<h2 id="what-happens-at-15-minutes">What happens at 15 minutes</h2>
+<p>You can change the minutes of a round for each account. See "A
+family: every account of the Mac" below.</p>
+<p><strong>What counts as video and social media:</strong> YouTube,
+Instagram, TikTok, Facebook, Snapchat, X, Reddit, Twitch, Discord and
+more. They all share one clock.</p>
+<p><strong>What stays free:</strong> WhatsApp and normal browsing.</p>
+<p><strong>Games:</strong> game apps and game sites. Laya tells a site
+by the page's address, and by its title as a second way. The
+<strong>Prime Video</strong> app counts on the games clock.</p>
+<h2 id="what-happens-when-the-time-is-up">What happens when the time is
+up</h2>
 <ol type="1">
 <li>Laya says that the time is up, and that they can ask for five more
 minutes.</li>
@@ -1934,17 +1968,77 @@ Laya says "Not yet" and the time it opens again.</li>
 <p>How it closes:</p>
 <ul>
 <li><strong>A game</strong> is closed.</li>
-<li><strong>YouTube in a browser:</strong> only that tab is closed,
-never the whole browser.</li>
+<li><strong>A site in a browser:</strong> only that tab is closed, never
+the whole browser.</li>
 <li><strong>An app Laya does not know</strong> is hidden, never closed
 (see below).</li>
 </ul>
 <p>Laya speaks these lines even when "Laya speaks to me" is off. In
 quiet time, in a call, or while Laya is muted, they are not spoken, but
 the limits still count and close.</p>
-<h2 id="apps-laya-does-not-know">Apps Laya does not know</h2>
-<p>An app that Laya has never seen you use counts as a game: 15 minutes,
-then it is hidden. These never count:</p>
+<p>If no name is typed in Settings &gt; Voice, the voice uses the name
+of the Mac account.</p>
+<h2 id="switch-it-on">Switch it on</h2>
+<ol type="1">
+<li>Open Settings &gt; Kids.</li>
+<li>Set a <strong>Laya password</strong> first (see below).</li>
+<li>Turn on <strong>Limit games, YouTube and social media</strong>.</li>
+<li>To see sites in a browser, Laya needs the Accessibility permission.
+If it says "Laya cannot see browser tabs yet", press
+<strong>Allow</strong> and turn Laya on under Privacy &amp; Security
+&gt; Accessibility. When it works, it says "Laya can see browser
+tabs".</li>
+</ol>
+<p>There is no kids' row on the widget. Everything is in Settings &gt;
+Kids.</p>
+<h2 id="a-family-every-account-of-the-mac">A family: every account of
+the Mac</h2>
+<p>If your children have their own accounts on the Mac, use one switch:
+Settings &gt; Kids &gt; <strong>Every account</strong> &gt; <strong>Use
+Laya on every account of this Mac</strong>.</p>
+<ul>
+<li>macOS asks for an administrator's password once, in its own window.
+Laya never sees that password.</li>
+<li>Laya then starts by itself when any account logs in.</li>
+<li>The limits and your Laya password hold on all accounts. Only the
+parent's account can change them.</li>
+<li>Laya must be opened once on each account the first time.</li>
+<li>Each account needs its own Accessibility permission, so Laya can see
+browser tabs there.</li>
+</ul>
+<h3 id="each-accounts-minutes">Each account's minutes</h3>
+<p>In Settings &gt; Kids &gt; <strong>Each account's minutes</strong>
+you see every account of the Mac. Press <strong>Change…</strong> and
+type the Laya password. Then, for each account:</p>
+<ul>
+<li><strong>Limited</strong> on or off. An account that is not limited
+is free.</li>
+<li><strong>Games</strong> minutes and <strong>YouTube and
+social</strong> minutes for one round, from 5 to 180 minutes.</li>
+</ul>
+<p>The minutes used are counted for each account by itself.</p>
+<h3 id="the-helper">The helper</h3>
+<p>Under <strong>Every account</strong> there is a line about the
+helper, with the button <strong>Install the helper</strong> when it is
+not there yet. The helper is a small part of Laya that the Mac itself
+runs.</p>
+<ul>
+<li>It opens Laya again on a limited account if Laya is quit.</li>
+<li>It keeps a sealed copy of each account's minutes, so deleting a file
+does not win time back.</li>
+</ul>
+<p><strong>Be clear about what this is.</strong> It makes the limits
+hard to get around for a child with a normal account. It is not a lock
+that cannot be opened. A child who knows the Mac's administrator
+password can still remove Laya and the helper. So keep the administrator
+password to yourself, and give children an account that is not an
+administrator.</p>
+<p>This family part is new. It has run on the parent's account. It has
+not yet been tried on a child's own account.</p>
+<h2 id="apps-and-sites-laya-does-not-know">Apps and sites Laya does not
+know</h2>
+<p>An app that Laya has never seen you use counts as a game: its minutes
+run, then it is hidden. These never count:</p>
 <ul>
 <li>your own apps, that Laya has seen you use,</li>
 <li>Apple's apps,</li>
@@ -1956,30 +2050,31 @@ then it is hidden. These never count:</p>
 front is a game</strong> or <strong>The app in front is not a
 game</strong>. It asks for the Laya password. This also works for a game
 site in the browser.</p>
-<h2 id="switch-it-on">Switch it on</h2>
-<ol type="1">
-<li>Open Settings &gt; Kids.</li>
-<li>Set a <strong>Laya password</strong> first (see below).</li>
-<li>Turn on <strong>Limit games and YouTube</strong>.</li>
-<li>To see YouTube and game sites in a browser, Laya needs the
-Accessibility permission. If it says "Laya cannot see browser tabs yet",
-press <strong>Allow</strong> and turn Laya on under Privacy &amp;
-Security &gt; Accessibility. When it works, it says "Laya can see
-browser tabs".</li>
-</ol>
-<p>There is no kids' row on the widget. Everything is in Settings &gt;
-Kids.</p>
+<h3 id="what-laya-learned">What Laya learned</h3>
+<p>Laya can also learn by itself. When a child opens an app or a site
+that Laya does not know, the AI on the Mac itself judges it: a game,
+social media, or something else. Only "a game" and "social media" are
+kept.</p>
+<ul>
+<li>You see the list in Settings &gt; Kids &gt; <strong>What Laya
+learned</strong>.</li>
+<li>If Laya got one wrong, press <strong>Free</strong>. It then stays
+free for every account.</li>
+<li>This needs Apple Intelligence on the Mac. Without it, nothing is
+learned.</li>
+</ul>
+<p>Only the AI on the Mac is asked. A page's address or title never
+leaves the Mac.</p>
 <h2 id="the-laya-password">The Laya password</h2>
 <p>A password for Laya only. It is not your Mac password and not your
 fingerprint, so a child whose finger is saved on the Mac cannot pass
 it.</p>
 <ul>
 <li>Set it in Settings &gt; Kids &gt; <strong>Laya password</strong>: at
-least 4 letters or digits, typed twice. To change it, press
-<strong>Change…</strong> and type the current one first.</li>
+least 4 letters or digits, typed twice. A longer one is safer. To change
+it, press <strong>Change…</strong> and type the current one first.</li>
 <li>Once it is set, these ask for it: <strong>Quit Laya</strong>, the
-parent's pass, and the switch <strong>Limit games and
-YouTube</strong>.</li>
+parent's pass, the limits switch, and a change of the minutes.</li>
 <li>Until you set one, Laya asks for Touch ID instead, and every finger
 saved on this Mac user passes.</li>
 <li>After 5 wrong tries, Laya waits 60 seconds before the next try.</li>
@@ -2009,14 +2104,19 @@ game that Laya does not know shows there as "not counted", with its
 minutes. Read it now and then to find games Laya misses.</p>
 <p>The log stays on your Mac. Page titles are kept only for tabs that
 counted.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Page addresses and window titles are read on the Mac only and never
+leave it. Only the AI on the Mac judges a site. Nothing about a child's
+browsing is sent to Claude, ChatGPT or anyone.</p>
 <h2 id="good-to-know-1">Good to know</h2>
 <ul>
-<li>Games inside a web page that Laya does not know are not caught. Mark
-them with <strong>The app in front is a game</strong> while the page is
-in front.</li>
+<li>A game inside a web page that Laya does not know may not be caught
+at first. Mark it with <strong>The app in front is a game</strong> while
+the page is in front.</li>
 <li>In full screen video or in some browsers, closing the tab may not
 work.</li>
-<li>Laya sends nothing about this to any AI.</li>
+<li>A child who knows the Mac's administrator password can remove Laya
+and the helper.</li>
 </ul>
 <div class="chapter" id="17-minitab"></div>
 
@@ -2055,6 +2155,8 @@ you are on, so you never jump to another desktop.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Apps with no window.</strong> An open app that has no window
+gets a row too.</p>
 <p><strong>Search.</strong> While the list is open, type letters to
 search your windows, and your browser tabs when that is on. Delete
 removes a letter, Return switches.</p>
@@ -2132,12 +2234,16 @@ can switch it off in Laya's Settings &gt; Focus &gt; <strong>Show only
 the focus apps in MiniTab's Command+Tab</strong>. Without Laya, MiniTab
 is a plain switcher.</p>
 <h2 id="looks">Looks</h2>
-<p>MiniTab's menu bar icon opens Settings:</p>
+<p>MiniTab's menu bar icon opens Settings. They look like the Mac's own
+System Settings, with a search box. The menu also says what MiniTab is
+doing when something needs you, for example "Needs the Accessibility
+permission".</p>
 <ul>
 <li><strong>Layout:</strong> vertical or horizontal.
 <strong>Size:</strong> compact, regular or large.</li>
-<li><strong>Theme:</strong> plain glass, or one of ten colours, the same
-ones Laya offers.</li>
+<li><strong>Theme:</strong> plain glass, or one of 11 themes, 6 light
+and 5 dark, the same ones Laya offers. A live preview shows your
+choice.</li>
 <li><strong>Appearance:</strong> system, light or dark (for plain
 glass). <strong>Background:</strong> from clear to solid.</li>
 <li><strong>Browser tabs</strong> on or off, and
@@ -2154,7 +2260,7 @@ browser.</p>
 <h2 id="if-commandtab-stops-working">If Command+Tab stops working</h2>
 <p>MiniTab gives the Mac's own Command+Tab back when it quits, even
 after a crash. If it still does not work, log out and log in again.</p>
-<h2 id="privacy">Privacy</h2>
+<h2 id="privacy-1">Privacy</h2>
 <p>MiniTab has no network code. Window and tab titles stay in memory
 only, never on disk. What you type to search is dropped when the list
 closes. Links are passed on and forgotten. Nothing is logged, saved or
